@@ -1,0 +1,1 @@
+from flask import Flask, request, jsonify\n\napp = Flask(__name__)\n\n@app.route('/tutor', methods=['POST'])\ndef tutor():\n    data = request.json\n    topic = data.get('topic')\n    response = f'Studying topic: {topic}'\n    return jsonify({'message': response})\n\nif __name__ == '__main__':\n    app.run(debug=True)
